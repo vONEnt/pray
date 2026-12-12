@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>✝️ Молитвы на каждый день недели</title>
+
+  <style>
+    html {
+      font-size: 30px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(to right, #2c2c2c, #4a4a4a);
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: #2c2c2c;
+      border-bottom: 2px solid #4a4a4a;
+      padding-bottom: 0.3rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: #3a3a3a;
+    }
+
+    p {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 100px auto;
+      background: #f0f0f0;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    .card {
+      background: #e0e0e0;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: #333;
+      font-weight: bold;
+      font-size: 1.25rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      background: #d5d5d5;
+      transform: translateX(5px);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #e0e0e0;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.2rem;
+      padding: 12px 24px;
+      border-radius: 10px;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      border: none;
+      font-family: Arial;
+    }
+
+    .back-btn:hover {
+      background: #d5d5d5;
+      transform: translateX(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .back-btn .arrow {
+      font-size: 1.3rem;
+      transition: transform 0.25s ease;
+    }
+
+    .back-btn:hover .arrow {
+      transform: translateX(-4px);
+    }
+
+    .top-nav {
+      margin-bottom: 25px;
+    }
+
+    .bottom-nav {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 2px solid #ccc;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .citation {
+      font-style: italic;
+      color: #555;
+      font-size: 1.3rem;
+      margin-left: 20px;
+      margin-bottom: 0.8rem;
+    }
+
+    .prayer-block {
+      background: #e8e8e8;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid #ccc;
+      margin: 30px 0;
+    }
+
+    .mw-poem-indented {
+      display: block;
+      margin-left: 40px;
+      margin-bottom: 1rem;
+      font-style: italic;
+      color: #555;
+      font-size: 1.7rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Аккордеон дней недели ===== */
+    .day-toggle {
+      background: #e0e0e0;
+      padding: 15px 20px;
+      margin-bottom: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.25rem;
+      color: #333;
+      transition: background 0.2s, transform 0.2s;
+      user-select: none;
+    }
+
+    .day-toggle:hover {
+      background: #d5d5d5;
+      transform: translateX(5px);
+    }
+
+    .day-toggle .chevron {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .day-toggle.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .day-content {
+      display: none;
+      background: #f7f7f7;
+      border-radius: 0 0 10px 10px;
+      padding: 5px 20px 20px 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #4a4a4a;
+    }
+
+    .day-content.open {
+      display: block;
+    }
+
+    .day-content h3:first-child {
+      margin-top: 15px;
+    }
+
+    .day-wrapper {
+      margin-bottom: 15px;
+    }
+
+    .source-note {
+      font-size: 1.1rem;
+      color: #666;
+      font-style: italic;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ======================= ГЛАВНАЯ ======================= -->
+  <div id="home" class="page active">
+    <h1>✝️ Молитвы на каждый день недели</h1>
+
+    <a class="card" onclick="showPage('week')">📅 Молитвы по дням недели 📅</a>
+    <a class="card" onclick="showPage('about')">ℹ️ О разделе ℹ️</a>
+  </div>
+
+  <!-- ======================= ABOUT ======================= -->
+  <div id="about" class="page">
+    <div class="top-nav">
+      <button class="back-btn" onclick="showPage('home')">
+        <span class="arrow">←</span> Назад
+      </button>
+    </div>
+
+    <h1>О разделе</h1>
+
+    <p>
+      Здесь собраны молитвы на каждый день недели для чтения в кругу семьи.
+      Длинные литании и гимны содержат десятки строк, поэтому ниже приведены
+      их полные тексты. Полные тексты можно открыть в католических молитвенниках.
+    </p>
+
+    <div class="bottom-nav">
+      <button class="back-btn" onclick="showPage('home')">
+        <span class="arrow">←</span> Назад
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================= WEEK ======================= -->
+  <div id="week" class="page">
+    <div class="top-nav">
+      <button class="back-btn" onclick="showPage('home')">
+        <span class="arrow">←</span> Назад
+      </button>
+    </div>
+
+    <h1>Молитвы по дням недели</h1>
+    <p>Нажмите на день, чтобы развернуть молитвы.</p>
+
+    <!-- ===== ПОНЕДЕЛЬНИК ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>🕊️ Понедельник — Святой Дух и усопшие</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>Молитва Святому Духу</h3>
+        <p class="citation">
+          Приди, Святой Дух, наполни сердца верных Тебе и возжги в них огонь Твоей любви…
+        </p>
+        <p>
+          Далее читается прошение о даре мудрости и радости. Полный текст гимна
+          «Сотворитель Дух» есть в молитвеннике Католической Церкви Кузбасса.
+        </p>
+
+        <h3>Молитва об усопших</h3>
+        <p>
+          После поимённого поминовения родных читается:
+        </p>
+        <div class="prayer-block">
+          <p>
+            Вечный покой даруй усопшим, Господи,<br>
+            и да сияет им свет вечный.<br>
+            Да покоятся в мире. Аминь.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ВТОРНИК ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>😇 Вторник — Святые Ангелы</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>Литания Ангелам-Хранителям</h3>
+        <p>
+          Начинается с традиционных призываний Пресвятой Троицы, затем перечисляются
+          20 воззваний к святым Ангелам с ответом семьи «молитесь о нас».
+          Полный текст размещён на портале Католичество (RusCath).
+        </p>
+
+        <h3>Личная молитва</h3>
+        <p>Каждый читает за себя:</p>
+        <div class="prayer-block">
+          <p>
+            Ангеле Божий, хранителю мой,<br>
+            мне, порученному тебе по благости Божией,<br>
+            просвещай, храни, направляй меня и управляй мною.<br>
+            Аминь.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== СРЕДА ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>🛠️ Среда — Святой Иосиф</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>Литания святому Иосифу</h3>
+        <p>
+          Господи, помилуй. Христе, помилуй. Господи, помилуй.<br>
+          Христе, внемли нам. Христе, услышь нас.<br>
+          Отче небесный, Боже, — <em>помилуй нас.</em><br>
+          Сын, Искупитель мира, Боже, — <em>помилуй нас.</em><br>
+          Дух Святый, Боже, — <em>помилуй нас.</em><br>
+          Святая Троица, единый Боже, — <em>помилуй нас.</em>
+        </p>
+        <p>
+          Святая Мария, — <em>молись о нас.</em><br>
+          Святой Иосиф, — <em>молись о нас.</em><br>
+          Славный потомок Давида, — <em>молись о нас.</em><br>
+          Свет патриархов, — <em>молись о нас.</em><br>
+          Обручник Богородицы, — <em>молись о нас.</em><br>
+          Целомудренный хранитель Пречистой Девы, — <em>молись о нас.</em><br>
+          Сына Божия кормилец, — <em>молись о нас.</em><br>
+          Христа заботливый защитник, — <em>молись о нас.</em><br>
+          Глава Святого Семейства, — <em>молись о нас.</em><br>
+          Иосиф праведнейший, — <em>молись о нас.</em><br>
+          Иосиф чистейший, — <em>молись о нас.</em><br>
+          Иосиф благоразумнейший, — <em>молись о нас.</em><br>
+          Иосиф сильнейший, — <em>молись о нас.</em><br>
+          Иосиф всепослушный, — <em>молись о нас.</em><br>
+          Иосиф вернейший, — <em>молись о нас.</em><br>
+          Зерцало терпения, — <em>молись о нас.</em><br>
+          Бедность возлюбивший, — <em>молись о нас.</em><br>
+          Пример тружеников, — <em>молись о нас.</em><br>
+          Семейной жизни украшение, — <em>молись о нас.</em><br>
+          Хранитель девственниц, — <em>молись о нас.</em><br>
+          Семей опора, — <em>молись о нас.</em><br>
+          Несчастных утешение, — <em>молись о нас.</em><br>
+          Надежда больных, — <em>молись о нас.</em><br>
+          Покровитель умирающих, — <em>молись о нас.</em><br>
+          Устрашение демонов, — <em>молись о нас.</em><br>
+          Покровитель Святой Церкви, — <em>молись о нас.</em>
+        </p>
+        <p>
+          Агнец Божий, отъемлющий грехи мира, — <em>прости нас, Господи.</em><br>
+          Агнец Божий, отъемлющий грехи мира, — <em>услышь нас, Господи.</em><br>
+          Агнец Божий, отъемлющий грехи мира, — <em>помилуй нас, Господи.</em>
+        </p>
+        <p>
+          Господь поставил его господином дома Своего. И правителем над всем владением Своим.
+        </p>
+        <p>
+          <strong>Помолимся.</strong><br>
+          Боже, непостижимым провидением благоволивший избрать блаженного Иосифа
+          Обручником Пресвятой Матери Сына Твоего, даруй, просим, дабы того, кого
+          мы почитаем покровителем на земле, мы удостоились иметь заступником на
+          небесах. Через Христа, Господа нашего. Аминь.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===== ЧЕТВЕРГ ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>🍞 Четверг — Пресвятая Евхаристия</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>1 десяток Светлых тайн Розария</h3>
+        <p>
+          5-я тайна — Установление Евхаристии. Читаются:
+        </p>
+        <div class="prayer-block">
+          <p>
+            1 «Отче наш»,<br>
+            10 «Радуйся, Мария»,<br>
+            1 «Слава Отцу».
+          </p>
+        </div>
+
+        <h3>Молитва «Душа Христова»</h3>
+        <div class="prayer-block">
+          <p>
+            Душа Христова, освяти меня.<br>
+            Тело Христово, спаси меня.<br>
+            Кровь Христова, упои меня.<br>
+            Вода с ребра Христова, омой меня.<br>
+            Страсть Христова, укрепи меня.<br>
+            О, добрый Иисус, прислушайся ко мне.<br>
+            В Своих ранах спрячь меня.<br>
+            Не позволь мне отделиться от Тебя.<br>
+            От Сатаны, врага лукавого, защити меня.<br>
+            В час смерти моей призови меня,<br>
+            и прикажи мне явиться к Тебе.<br>
+            Да будь Ты восхваляем со Своими святыми<br>
+            во веки веков. Аминь.
+          </p>
+        </div>
+        <p class="source-note">
+          Полный текст приведён в сборнике Католической Церкви в Азербайджане.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===== ПЯТНИЦА ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>✝️ Пятница — Страсти Христовы</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>Венчик Божьему Милосердию</h3>
+        <p>Читается на обычных чётках Розария:</p>
+        <p>
+          <strong>1.</strong> Вначале читаются «Отче наш», «Радуйся, Мария»
+          и «Верую в Бога».
+        </p>
+        <p>
+          <strong>2.</strong> На 5 больших бусинах:
+        </p>
+        <div class="prayer-block">
+          <p>
+            Отче Предвечный, приношу Тебе Тело и Кровь,<br>
+            Душу и Божество Возлюбленного Сына Твоего,<br>
+            Господа нашего Иисуса Христа,<br>
+            ради прощения грехов наших и всего мира.
+          </p>
+        </div>
+        <p class="source-note">Полная формула — в молитвеннике Воронежского прихода.</p>
+        <p>
+          <strong>3.</strong> На 10 малых бусинах каждого десятка:
+        </p>
+        <div class="prayer-block">
+          <p>
+            Ради Его Страданий — будь милосерден к нам и ко всему миру.
+          </p>
+        </div>
+        <p>
+          <strong>4.</strong> В конце 3 раза:
+        </p>
+        <div class="prayer-block">
+          <p>
+            Святый Боже, Святый Крепкий, Святый Бессмертный,<br>
+            помилуй нас и весь мир.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== СУББОТА ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>🌹 Суббота — Пресвятая Дева Мария</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>Лоретанская литания</h3>
+        <p>
+          Господи, помилуй. Христе, помилуй. Господи, помилуй.<br>
+          Христе, внемли нам. Христе, услышь нас.<br>
+          Отче Небесный, Боже, — <em>помилуй нас.</em><br>
+          Сыне, Искупитель мира, Боже, — <em>помилуй нас.</em><br>
+          Дух Святой, Боже, — <em>помилуй нас.</em><br>
+          Пресвятая Троица, единый Боже, — <em>помилуй нас.</em>
+        </p>
+        <p>
+          Святая Мария, — <em>молись о нас.</em><br>
+          Святая Богородица, — <em>молись о нас.</em><br>
+          Святая Дева над девами, — <em>молись о нас.</em><br>
+          Матерь Христова, — <em>молись о нас.</em><br>
+          Матерь Церкви, — <em>молись о нас.</em><br>
+          Матерь милосердия, — <em>молись о нас.</em><br>
+          Матерь благодати Божией, — <em>молись о нас.</em><br>
+          Матерь надежды, — <em>молись о нас.</em><br>
+          Матерь пречистая, — <em>молись о нас.</em><br>
+          Матерь целомудренная, — <em>молись о нас.</em><br>
+          Матерь приснодевственная, — <em>молись о нас.</em><br>
+          Матерь непорочная, — <em>молись о нас.</em><br>
+          Матерь прелюбимая, — <em>молись о нас.</em><br>
+          Матерь предивная, — <em>молись о нас.</em><br>
+          Матерь доброго совета, — <em>молись о нас.</em><br>
+          Матерь Сотворителя, — <em>молись о нас.</em><br>
+          Матерь Спасителя, — <em>молись о нас.</em>
+        </p>
+        <p>
+          Дева премудрая, — <em>молись о нас.</em><br>
+          Дева досточтимая, — <em>молись о нас.</em><br>
+          Дева достославная, — <em>молись о нас.</em><br>
+          Дева пресильная, — <em>молись о нас.</em><br>
+          Дева кроткая, — <em>молись о нас.</em><br>
+          Дева верная, — <em>молись о нас.</em>
+        </p>
+        <p>
+          Зерцало справедливости, — <em>молись о нас.</em><br>
+          Престол мудрости, — <em>молись о нас.</em><br>
+          Источник нашей радости, — <em>молись о нас.</em><br>
+          Святыня Духа Святого, — <em>молись о нас.</em><br>
+          Святыня славы Божией, — <em>молись о нас.</em><br>
+          Святыня глубокого благочестия, — <em>молись о нас.</em><br>
+          Роза таинственная, — <em>молись о нас.</em><br>
+          Башня Давида, — <em>молись о нас.</em><br>
+          Башня из слоновой кости, — <em>молись о нас.</em><br>
+          Дом драгоценнейший, — <em>молись о нас.</em><br>
+          Ковчег завета, — <em>молись о нас.</em><br>
+          Дверь небесная, — <em>молись о нас.</em><br>
+          Звезда утренняя, — <em>молись о нас.</em>
+        </p>
+        <p>
+          Исцеление болящим, — <em>молись о нас.</em><br>
+          Прибежище грешникам, — <em>молись о нас.</em><br>
+          Поддержка переселенцам, — <em>молись о нас.</em><br>
+          Утешительница скорбящим, — <em>молись о нас.</em><br>
+          Помощь христианам, — <em>молись о нас.</em>
+        </p>
+        <p>
+          Царица ангелов, — <em>молись о нас.</em><br>
+          Царица патриархов, — <em>молись о нас.</em><br>
+          Царица пророков, — <em>молись о нас.</em><br>
+          Царица апостолов, — <em>молись о нас.</em><br>
+          Царица мучеников, — <em>молись о нас.</em><br>
+          Царица исповедников, — <em>молись о нас.</em><br>
+          Царица дев, — <em>молись о нас.</em><br>
+          Царица всех святых, — <em>молись о нас.</em><br>
+          Царица, без первородного греха зачатая, — <em>молись о нас.</em><br>
+          Царица на небо взятая, — <em>молись о нас.</em><br>
+          Царица святого Розария, — <em>молись о нас.</em><br>
+          Царица семей, — <em>молись о нас.</em><br>
+          Царица мира, — <em>молись о нас.</em>
+        </p>
+        <p>
+          Агнец Божий, берущий на Себя грехи мира, — <em>прости нас, Господи.</em><br>
+          Агнец Божий, берущий на Себя грехи мира, — <em>услышь нас, Господи.</em><br>
+          Агнец Божий, берущий на Себя грехи мира, — <em>помилуй нас, Господи.</em>
+        </p>
+        <p>
+          Моли о нас, Святая Богородица. Да удостоимся мы Христовых обещаний.
+        </p>
+        <p>
+          <strong>Помолимся.</strong><br>
+          Господи Боже, даруй нам, просим Тебя, всегда радоваться здоровью души
+          и тела, и по славному предстательству блаженной Приснодевы Марии
+          избавиться от нынешней печали и достичь вечной радости.
+          Через Христа, Господа нашего. Аминь.
+        </p>
+
+        <h3>Антифон «Под Твою защиту»</h3>
+        <div class="prayer-block">
+          <p>
+            Под Твою защиту прибегаем, Святая Богородица.<br>
+            Не презри молений наших в скорбях наших,<br>
+            но от всех опасностей избавляй нас всегда,<br>
+            Дева преславная и благословенная.<br>
+            Владычица наша, Заступница наша, Утешительница наша!<br>
+            С Сыном Твоим примири нас,<br>
+            Сыну Твоему поручи нас,<br>
+            Сыну Твоему отдай всех нас.
+          </p>
+        </div>
+        <p class="source-note">
+          Полный текст есть в кратком молитвеннике Католиков Карелии.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===== ВОСКРЕСЕНЬЕ ===== -->
+    <div class="day-wrapper">
+      <div class="day-toggle" onclick="toggleDay(this)">
+        <span>🌅 Воскресенье — Воскресение Христово</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="day-content">
+        <h3>Воскресное Евангелие</h3>
+        <p>
+          Один из членов семьи вслух читает евангельский отрывок воскресной Мессы
+          (Евангелие день за днём).
+        </p>
+
+        <h3>1 десяток Славных тайн Розария</h3>
+        <p>
+          1-я тайна — Воскресение Иисуса Христа. Читаются:
+        </p>
+        <div class="prayer-block">
+          <p>
+            1 «Отче наш»,<br>
+            10 «Радуйся, Мария»,<br>
+            1 «Слава Отцу».
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="back-btn" onclick="showPage('home')">
+        <span class="arrow">←</span> Назад
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(function (page) {
+      page.classList.remove('active');
+    });
+
+    var target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+      if (history.pushState) {
+        history.pushState(null, '', '#' + id);
+      } else {
+        location.hash = '#' + id;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function toggleDay(el) {
+    el.classList.toggle('open');
+    var content = el.nextElementSibling;
+    if (content) {
+      content.classList.toggle('open');
+    }
+  }
+
+  window.addEventListener('popstate', function () {
+    var id = location.hash.replace('#', '') || 'home';
+    showPage(id);
+  });
+
+  window.addEventListener('load', function () {
+    var id = location.hash.replace('#', '') || 'home';
+    showPage(id);
+  });
+</script>
+
+</body>
+</html>
